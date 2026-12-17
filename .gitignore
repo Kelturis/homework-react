@@ -16,6 +16,8 @@
 # misc
 .DS_Store
 /CODEX.md
+/DEPLOY_GITHUB_PAGES.txt
+/DEPLOY_HW2_BRANCH.txt
 .env.local
 .env.development.local
 .env.test.local
