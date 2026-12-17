@@ -1,0 +1,40 @@
+.homework {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 900px;
+    min-height: 420px;
+    margin: 0 auto;
+    background: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.title {
+    padding: 28px 40px 18px;
+    border-bottom: 1px solid #e8ebef;
+    color: #20232a;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 40px 40px;
+}
+
+.content > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .title {
+        padding: 20px 16px 14px;
+    }
+
+    .content {
+        padding: 16px;
+    }
+}

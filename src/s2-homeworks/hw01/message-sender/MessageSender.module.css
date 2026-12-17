@@ -1,0 +1,42 @@
+.sendForm {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    width: 100%;
+}
+
+.textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 28px;
+    max-height: 140px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 14px;
+    outline: none;
+    resize: none;
+    background: #f2f4f7;
+    color: #20232a;
+    font: 12px Arial, sans-serif;
+    line-height: 16px;
+}
+
+.button {
+    min-width: 78px;
+    height: 28px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 14px;
+    background: #0069d0;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #0056ad;
+}
+.button:active {
+    background: #00488f;
+}
