@@ -1,0 +1,89 @@
+Как сделать HW2 в новой ветке того же репозитория
+=================================================
+
+Это инструкция для уже работающего проекта Kelturis/homework-react.
+Исходная ветка — hw1. Новая ветка — hw2. Команды выполняй в PowerShell
+в папке hws2-master. Новый репозиторий создавать не нужно.
+
+1. Начни с актуальной ветки hw1
+
+    git status --short
+    git switch hw1
+    git pull --ff-only origin hw1
+    git switch -c hw2
+    git branch --show-current
+
+Последняя команда должна показать hw2. Если git status --short до переключения
+показал незавершённые изменения, сначала сохрани их отдельным коммитом.
+Команду git switch -c hw2 выполняй только один раз. Если ветка уже создана,
+переходи на неё командой git switch hw2.
+
+2. Сделай второе домашнее задание
+
+Работай с файлами src/s2-homeworks/hw02 и следуй комментариям задания.
+Чтобы HW2 появился на странице, в src/s1-main/App.tsx добавь импорт HW2
+из ../s2-homeworks/hw02/HW2 и включи строку <HW2/> под комментарием
+«раскомментировать по ходу выполнения».
+
+Проверь результат локально:
+
+    npm.cmd start
+
+Открой адрес, который покажет команда, обычно http://localhost:3000/.
+После проверки останови сервер сочетанием Ctrl+C.
+
+3. Подготовь сайт для GitHub Pages
+
+В package.json оставь прежний homepage:
+
+    "homepage": "https://kelturis.github.io/homework-react"
+
+Репозиторий тот же, поэтому адрес менять не нужно. Выполни:
+
+    npm.cmd run deploy
+
+Команда сначала собирает проект, затем копирует готовые файлы в корень
+ветки hw2. Проверь, что в корне есть index.html, .nojekyll и папка static.
+Если сборка завершилась ошибкой, исправь её до отправки на GitHub.
+
+4. Отправь новую ветку на GitHub
+
+    git status --short
+    git add -A
+    git commit -m "Complete HW2 and publish site"
+    git push -u origin hw2
+
+Перед git add -A проверь, что в списке нет секретов и лишних файлов.
+Ветка hw1 останется на GitHub без изменений.
+
+5. Переключи сайт на HW2
+
+Открой репозиторий на GitHub: Settings -> Pages.
+В разделе Build and deployment выбери:
+
+    Source: Deploy from a branch
+    Branch: hw2
+    Folder: / (root)
+
+Нажми Save и дождись завершения сборки Pages. Затем открой:
+
+    https://kelturis.github.io/homework-react/
+
+У одного адреса GitHub Pages в этом репозитории один источник. После
+переключения он покажет содержимое hw2. Ветка hw1 останется доступной
+на GitHub. Если вкладка Code тоже должна открывать hw2, отдельно смени
+ветку по умолчанию в Settings -> General -> Default branch.
+
+6. Обновляй HW2 после следующих правок
+
+    git switch hw2
+    npm.cmd run deploy
+    git status --short
+    git add -A
+    git commit -m "Update HW2"
+    git push
+
+Если сайт показывает старый HW1, проверь источник в Settings -> Pages,
+наличие нового index.html в корне hw2 и выполнение последнего git push.
+Если сайт показывает README, Pages указывает не на ту ветку или в её корне
+нет index.html. После успешной публикации можно обновить страницу Ctrl+F5.
