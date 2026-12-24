@@ -1,6 +1,7 @@
 import React, {useState} from 'react'
 import Affairs from './affairs/Affairs'
 import s2 from '../../s1-main/App.module.css'
+import s from './HW2.module.css'
 
 /*
 * 1 - описать типы AffairPriorityType, AffairType
@@ -17,47 +18,56 @@ import s2 from '../../s1-main/App.module.css'
 * */
 
 // types
-export type AffairPriorityType = any // need to fix any
+/* TypeScript разрешает только эти три значения приоритета */
+export type AffairPriorityType = 'high' | 'middle' | 'low'
 export type AffairType = {
-    _id: any // need to fix any
-    name: any // need to fix any
+    _id: number
+    name: string
     priority: AffairPriorityType
 }
+/* Значение 'all' доступно только для фильтра */
 export type FilterType = 'all' | AffairPriorityType
 
 // constants
-const defaultAffairs: any = [ // need to fix any
+const defaultAffairs: AffairType[] = [
     {_id: 1, name: 'React', priority: 'high'}, // студенты могут изменить содержимое name и количество элементов в массиве, ...priority не менять!
-    {_id: 2, name: 'anime', priority: 'low'},
-    {_id: 3, name: 'games', priority: 'low'},
-    {_id: 4, name: 'work', priority: 'high'},
-    {_id: 5, name: 'html & css', priority: 'middle'},
+    {_id: 3, name: 'Games', priority: 'low'},
+    {_id: 2, name: 'Anime', priority: 'low'},
+    {_id: 4, name: 'Work', priority: 'high'},
+    {_id: 5, name: 'HTML & CSS', priority: 'middle'},
 ]
 
 // pure helper functions
-export const filterAffairs = (affairs: any, filter: any): any => { // need to fix any
-
-
-    return affairs // need to fix
+export const filterAffairs = (affairs: AffairType[], filter: FilterType): AffairType[] => {
+    /*
+    Для 'all' возвращаем весь список
+    Для выбранного приоритета оставляем задачи с этим приоритетом
+    */
+    return filter === 'all' ? affairs : affairs.filter(affair => affair.priority === filter)
 }
-export const deleteAffair = (affairs: any, _id: any): any => { // need to fix any
-
-    return affairs // need to fix
+export const deleteAffair = (affairs: AffairType[], _id: number): AffairType[] => {
+    /* filter создаёт новый массив без задачи с указанным ID */
+    return affairs.filter(affair => affair._id !== _id)
 }
 
 function HW2() {
-    const [affairs, setAffairs] = useState<any>(defaultAffairs) // need to fix any
+    const [affairs, setAffairs] = useState<AffairType[]>(defaultAffairs)
     const [filter, setFilter] = useState<FilterType>('all')
 
+    /* При каждом рендере получаем видимый список из всех задач и текущего фильтра */
     const filteredAffairs = filterAffairs(affairs, filter)
-    const deleteAffairCallback = (_id: any) => { // need to fix any
-        // need to fix
+    const deleteAffairCallback = (_id: number) => {
+        /*
+        React передаёт в функцию актуальный полный список, включая скрытые фильтром задачи
+        Удаляем задачу из состояния, поэтому она исчезает из всех фильтров
+        */
+        setAffairs(currentAffairs => deleteAffair(currentAffairs, _id))
     }
 
     return (
         <div id={'hw2'}>
-            <div className={s2.hwTitle}>Homework #2</div>
-            <div className={s2.hw}>
+            <div className={`${s2.hwTitle} ${s.title}`}>Hometask № 2</div>
+            <div className={`${s2.hw} ${s.content}`}>
                 <Affairs
                     data={filteredAffairs}
                     setFilter={setFilter}

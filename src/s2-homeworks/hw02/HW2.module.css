@@ -1,0 +1,19 @@
+.title,
+.content {
+    padding-inline: clamp(16px, 5.5vw, 56px);
+    border-bottom: 1px solid #e5e5e5;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+.title {
+    padding-top: 26px;
+    padding-bottom: 7px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.content {
+    padding-top: 26px;
+    padding-bottom: 57px;
+}

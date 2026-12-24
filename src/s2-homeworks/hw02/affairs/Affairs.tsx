@@ -4,24 +4,25 @@ import {AffairType, FilterType} from '../HW2'
 import s from './Affairs.module.css'
 
 type AffairsPropsType = {
-    data: any // need to fix any
-    setFilter: any
-    deleteAffairCallback: any
+    data: AffairType[]
+    setFilter: (filter: FilterType) => void
+    deleteAffairCallback: (id: number) => void
     filter: FilterType
 }
 
 function Affairs(props: AffairsPropsType) {
+    /* Кнопки вызывают setFilter из HW2, чтобы обновить видимый список */
     const setAll = () => {
-        // need to fix
+        props.setFilter('all')
     }
     const setHigh = () => {
-        // need to fix
+        props.setFilter('high')
     }
     const setMiddle = () => {
-        // need to fix
+        props.setFilter('middle')
     }
     const setLow = () => {
-        // need to fix
+        props.setFilter('low')
     }
 
     const cnAll = s.button + ' ' + s.all + (props.filter === 'all' ? ' ' + s.active : '')
@@ -29,7 +30,8 @@ function Affairs(props: AffairsPropsType) {
     const cnMiddle = s.button + ' ' + s.middle + (props.filter === 'middle' ? ' ' + s.active : '')
     const cnLow = s.button + ' ' + s.low + (props.filter === 'low' ? ' ' + s.active : '')
 
-    const mappedAffairs = props.data.map((a: AffairType) => (
+    /* map создаёт карточку для каждой видимой задачи и передаёт ей общую функцию удаления */
+    const mappedAffairs = props.data.map(a => (
         <Affair
             key={a._id} // кеи ОБЯЗАТЕЛЬНЫ в 99% - так что лучше их писать всегда при создании компонент в мапе
             affair={a}
@@ -42,13 +44,26 @@ function Affairs(props: AffairsPropsType) {
             <div className={s.buttonContainer}>
                 <button
                     id={'hw2-button-all'}
+                    type="button"
+                    aria-pressed={props.filter === 'all'}
                     onClick={setAll}
                     className={cnAll}
                 >
                     All
                 </button>
                 <button
+                    id={'hw2-button-low'}
+                    type="button"
+                    aria-pressed={props.filter === 'low'}
+                    onClick={setLow}
+                    className={cnLow}
+                >
+                    Low
+                </button>
+                <button
                     id={'hw2-button-high'}
+                    type="button"
+                    aria-pressed={props.filter === 'high'}
                     onClick={setHigh}
                     className={cnHigh}
                 >
@@ -56,17 +71,12 @@ function Affairs(props: AffairsPropsType) {
                 </button>
                 <button
                     id={'hw2-button-middle'}
+                    type="button"
+                    aria-pressed={props.filter === 'middle'}
                     onClick={setMiddle}
                     className={cnMiddle}
                 >
                     Middle
-                </button>
-                <button
-                    id={'hw2-button-low'}
-                    onClick={setLow}
-                    className={cnLow}
-                >
-                    Low
                 </button>
             </div>
             <div className={s.affairs}>{mappedAffairs}</div>

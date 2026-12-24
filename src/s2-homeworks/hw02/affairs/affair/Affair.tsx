@@ -6,16 +6,16 @@ import s2 from '../Affairs.module.css'
 type AffairPropsType = {
     // key не нужно типизировать
     affair: AffairType
-    deleteAffairCallback: any // need to fix any
+    deleteAffairCallback: (id: number) => void
 }
 
 function Affair(props: AffairPropsType) {
     const deleteCallback = () => {
-        // need to fix
+        /* Передаём ID задачи в функцию из HW2, чтобы удалить нужную карточку */
+        props.deleteAffairCallback(props.affair._id)
     }
 
-    const nameClass = s.name + ' ' + s2[props.affair.priority]
-    const buttonClass = s.closeButton + ' ' + s2[props.affair.priority]
+    /* Выбираем цвет карточки по приоритету задачи из props */
     const affairClass = s.affair + ' ' + s2[props.affair.priority]
 
     return (
@@ -23,9 +23,9 @@ function Affair(props: AffairPropsType) {
             id={'hw2-affair-' + props.affair._id}
             className={affairClass}
         >
-            <div id={'hw2-name-' + props.affair._id} className={nameClass}>
+            <div id={'hw2-name-' + props.affair._id} className={s.name}>
                 {/*создаёт студент*/}
-
+                {props.affair.name}
                 {/**/}
             </div>
             <div id={'hw2-priority-' + props.affair._id} hidden>
@@ -34,12 +34,13 @@ function Affair(props: AffairPropsType) {
 
             <button
                 id={'hw2-button-delete-' + props.affair._id}
-                className={buttonClass}
-                // need to fix
-
+                className={s.closeButton}
+                type="button"
+                onClick={deleteCallback}
+                aria-label={`Delete ${props.affair.name}`}
             >
                 {/*текст кнопки могут изменить студенты*/}
-                X
+                ×
                 {/**/}
             </button>
         </div>
